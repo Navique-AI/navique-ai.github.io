@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cera by Navique.AI</title>
-<meta name="description" content="Cera is a private, governed AI agent for the Windows desktop. It runs on a local model, works in the applications your team already uses, and proves every result.">
+<meta name="description" content="Cera is a private, governed AI agent for the Windows desktop. It runs on a local model by default, works in the applications your team already uses, and proves every result.">
 <meta property="og:title" content="Cera by Navique.AI">
 <meta property="og:description" content="A private, governed AI agent for the Windows desktop.">
 <meta property="og:image" content="logo.png">
@@ -135,6 +135,14 @@
   .guarantees strong { display: block; font-weight: 600; margin-bottom: 2px; }
   .guarantees span { color: var(--ink-soft); font-size: 16px; }
 
+  /* What's next */
+  .tag {
+    display: inline-block; margin-bottom: 16px; padding: 4px 11px; border-radius: 999px;
+    font-size: 13px; font-weight: 600; border: 1px solid var(--line); color: var(--ink-soft); background: rgba(13, 22, 38, 0.55);
+  }
+  .tag.works { color: var(--gold-300); border-color: rgba(221, 183, 121, 0.45); }
+  .next-note { margin: 32px 0 0; color: var(--ink-soft); font-size: 16px; }
+
   /* Requirements */
   .req { display: grid; grid-template-columns: 220px 1fr; border-top: 1px solid var(--line); }
   .req div { padding: 18px 0; border-bottom: 1px solid var(--line); }
@@ -172,7 +180,7 @@
   .install-steps { list-style: none; counter-reset: inst; padding: 0; margin: 0; display: grid; gap: 14px; }
   .install-steps li {
     counter-increment: inst; position: relative; padding: 20px 22px 20px 64px;
-    border-radius: var(--radius); background: var(--navy-800); border: 1px solid var(--line);
+    border-radius: var(--radius); background: rgba(13, 22, 38, 0.55); border: 1px solid var(--line);
   }
   .install-steps li::before {
     content: counter(inst); position: absolute; left: 22px; top: 19px; width: 28px; height: 28px; border-radius: 50%;
@@ -191,6 +199,7 @@
     .grid.three, .steps { grid-template-columns: repeat(2, 1fr); }
     .download { grid-template-columns: 1fr; gap: 36px; }
   }
+  @media (max-width: 800px) { nav a:not(.nav-cta) { display: none; } }
   @media (max-width: 620px) {
     body { font-size: 16px; }
     .wrap { padding: 0 16px; }
@@ -215,6 +224,7 @@
       <a href="#what">What it does</a>
       <a href="#how">How it works</a>
       <a href="#trust">Governance</a>
+      <a href="#next">What's next</a>
       <a href="#requirements">Requirements</a>
       <a href="#download" class="nav-cta">Download</a>
     </nav>
@@ -228,10 +238,10 @@
         <p class="eyebrow">Navique.AI</p>
         <h1>An AI agent that does the work <span class="gold">and proves it.</span></h1>
         <p class="lede">Cera is a private, governed AI agent for the Windows desktop. It works inside the
-          applications your team already uses, runs on a model that stays on your machine, and asks
+          applications your team already uses, runs by default on a model that stays on your machine, and asks
           before it does anything consequential.</p>
         <ul class="facts">
-          <li>Runs on a local model</li>
+          <li>Runs on a local model by default</li>
           <li>Works offline</li>
           <li>Human approval for sensitive actions</li>
           <li>Verified results</li>
@@ -243,7 +253,7 @@
           </a>
           <span class="cta-meta">Version 1.1.2 &middot; 80 MB &middot; Windows 10/11, 64-bit</span>
         </div>
-        <p class="dl-links"><a href="#macos">Cera for macOS is in preview</a></p>
+        <p class="dl-links"><a href="#next">See what is coming next</a> &middot; <a href="#macos">Cera for macOS is in preview</a></p>
       </div>
       <img class="mark" src="logo.png" alt="Cera logo" width="300" height="300">
     </div>
@@ -347,13 +357,58 @@
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4V10H4zM10 20h4V4h-4zM16 20h4v-7h-4z"/></svg>
             <div><strong>Autonomy you control</strong><span>The agent starts at the lowest autonomy level. Anything self-directed has to be permitted first.</span></div></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
-            <div><strong>Private by design</strong><span>The model runs on your own hardware, so your documents and conversations stay on your machine.</span></div></li>
+            <div><strong>Private by design</strong><span>By default the model runs on your own hardware, and your chats are not sent to a cloud AI service. If you choose a hosted model instead, what you send it goes to that provider.</span></div></li>
         </ul>
       </div>
     </div>
   </section>
 
-  <section id="requirements" class="alt">
+  <section id="next" class="alt">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">What's next</p>
+        <h2>In development since version 1.1.2</h2>
+        <p>These run in our own builds of Cera today. They are not in the installer below yet, and may
+          change before they are.</p>
+      </div>
+      <div class="grid three">
+        <div class="card">
+          <span class="tag works">Working in our builds</span>
+          <h3>Works your Jira board</h3>
+          <p>Reads the board on screen and changes cards from the chat: status, due date, priority, assignee and comments. A person approves each request, and a change counts only after the board is reloaded and shows it.</p>
+        </div>
+        <div class="card">
+          <span class="tag works">Working in our builds</span>
+          <h3>Has its own mailbox</h3>
+          <p>Receives, reads and answers email from an address of its own, working in Outlook on screen. By default it shows you each message and waits for your go-ahead before sending.</p>
+        </div>
+        <div class="card">
+          <span class="tag works">Working in our builds</span>
+          <h3>Answers text messages</h3>
+          <p>Holds a text conversation from its own US phone number, says that it is an AI, and stops when someone replies STOP. Group texts are still being tested.</p>
+        </div>
+        <div class="card">
+          <span class="tag works">Working in our builds</span>
+          <h3>Your choice of model</h3>
+          <p>Keep the local model, or connect a hosted model or a rented GPU for more speed. This is optional: with either one, prompts leave your computer.</p>
+        </div>
+        <div class="card">
+          <span class="tag">Early testing</span>
+          <h3>Shares the work with you</h3>
+          <p>Splits a task into steps, takes about half of the hands-on work and leaves you the rest. On a Jira board it marks which cards are its and which are yours.</p>
+        </div>
+        <div class="card">
+          <span class="tag">Early testing</span>
+          <h3>Takes work from your other software</h3>
+          <p>Lets programs on the same computer hand Cera a task. It is off until you turn it on, and a program can never approve a sensitive step; only a person can.</p>
+        </div>
+      </div>
+      <p class="next-note">Want to know when the next version is ready? Watch the
+        <a href="https://github.com/Navique-AI/navique-ai.github.io/releases">releases page</a>.</p>
+    </div>
+  </section>
+
+  <section id="requirements">
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow">Requirements</p>
@@ -362,14 +417,14 @@
       <div class="req">
         <div>Operating system</div><div>Windows 10 or Windows 11, 64-bit. <a href="#macos">macOS is in preview.</a></div>
         <div>Processor</div><div>Runs on CPU; no dedicated GPU required</div>
-        <div>AI model</div><div>A local model served by Ollama, installed on the same machine</div>
+        <div>AI model</div><div>By default, a local model served by Ollama, installed on the same machine</div>
         <div>Internet</div><div>Not required for local chat, desktop operation or the offline library</div>
         <div>Approvals</div><div>Windows Hello, for verifying the person who approves sensitive actions</div>
       </div>
     </div>
   </section>
 
-  <section id="download">
+  <section id="download" class="alt">
     <div class="wrap">
       <div class="download">
         <div>
@@ -403,7 +458,7 @@
     </div>
   </section>
 
-  <section id="macos" class="alt">
+  <section id="macos">
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow">Preview</p>
@@ -433,8 +488,8 @@
 
 <footer>
   <div class="wrap">
-    <span>&copy; 2026 Navique.AI. Cera is in active development; capabilities may change.</span>
-    <span>Microsoft, Excel, Outlook, Teams, Project, Oracle Primavera and Chrome are trademarks of their respective owners.</span>
+    <span>&copy; 2026 Navique.AI. Cera is in active development; capabilities may change. Page updated December 30, 2026.</span>
+    <span>Microsoft, Excel, Outlook, Teams, Project, Oracle Primavera, Chrome and Jira are trademarks of their respective owners.</span>
   </div>
 </footer>
 
